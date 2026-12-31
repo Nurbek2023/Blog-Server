@@ -18,22 +18,15 @@
 
   <span class="spacer"></span>
 
-  <button
-    mat-icon-button
-    aria-label="Favorites"
-    matTooltip="Favorites"
-    class="icon-button"
-  >
-    <mat-icon>favorite</mat-icon>
-  </button>
-  <button
-    mat-icon-button
-    aria-label="Share"
-    matTooltip="Share"
-    class="icon-button"
-  >
-    <mat-icon>share</mat-icon>
-  </button>
+  <ng-container *ngIf="!authService.isLoggedIn(); else loggedInBlock">
+    <a mat-button class="auth-nav-btn" routerLink="/login" routerLinkActive="active-link">Login</a>
+    <a mat-raised-button color="primary" class="auth-nav-btn auth-register-btn" routerLink="/register">Register</a>
+  </ng-container>
+
+  <ng-template #loggedInBlock>
+    <span class="username-label">{{ authService.getUsername() }}</span>
+    <button mat-stroked-button class="auth-nav-btn logout-btn" (click)="logout()">Logout</button>
+  </ng-template>
 </mat-toolbar>
 
 <mat-sidenav-container class="sidenav-container">
@@ -42,6 +35,9 @@
       <a mat-list-item routerLink="/create-post" (click)="drawer.close()" routerLinkActive="active-link">Create New Post</a>
       <a mat-list-item routerLink="/view-all" (click)="drawer.close()" routerLinkActive="active-link">View All Posts</a>
       <a mat-list-item routerLink="/search-by-name" (click)="drawer.close()" routerLinkActive="active-link">Search</a>
+      <a mat-list-item routerLink="/login" (click)="drawer.close()" *ngIf="!authService.isLoggedIn()" routerLinkActive="active-link">Login</a>
+      <a mat-list-item routerLink="/register" (click)="drawer.close()" *ngIf="!authService.isLoggedIn()" routerLinkActive="active-link">Register</a>
+      <a mat-list-item (click)="logout(); drawer.close()" *ngIf="authService.isLoggedIn()">Logout ({{ authService.getUsername() }})</a>
     </nav>
   </mat-sidenav>
   <mat-sidenav-content>

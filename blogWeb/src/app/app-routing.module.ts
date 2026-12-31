@@ -5,14 +5,19 @@ import { ViewAllComponent } from './pages/view-all/view-all.component';
 import { ViewPostComponent } from './pages/view-post/view-post.component';
 import { SearchByNameComponent } from './pages/search-by-name/search-by-name.component';
 import { EditPostComponent } from './pages/edit-post/edit-post.component';
+import { LoginComponent } from './pages/login/login.component';
+import { RegisterComponent } from './pages/register/register.component';
+import { AuthGuard } from './service/auth.guard';
 
 const routes: Routes = [
   {path:'', redirectTo:'/view-all', pathMatch:'full'},
-  {path:'create-post',component: CreatePostComponent},
+  {path:'create-post',component: CreatePostComponent, canActivate: [AuthGuard]},
   {path:'view-all',component: ViewAllComponent},
   {path:'search-by-name',component: SearchByNameComponent},
   {path:'view-post/:id',component: ViewPostComponent},
-  {path:'edit-post/:id',component: EditPostComponent}
+  {path:'edit-post/:id',component: EditPostComponent, canActivate: [AuthGuard]},
+  {path:'login',component: LoginComponent},
+  {path:'register',component: RegisterComponent}
 ];
 
 @NgModule({

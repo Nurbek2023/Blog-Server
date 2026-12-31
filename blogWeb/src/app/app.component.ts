@@ -1,5 +1,7 @@
 import { Component, HostListener, ViewChild } from '@angular/core';
 import { MatSidenav } from '@angular/material/sidenav';
+import { Router } from '@angular/router';
+import { AuthService } from './service/auth.service';
 
 @Component({
   selector: 'app-root',
@@ -12,7 +14,7 @@ export class AppComponent {
 
   isSmallScreen = false;
 
-  constructor() {
+  constructor(public authService: AuthService, private router: Router) {
     this.checkScreenSize();
   }
 
@@ -23,5 +25,10 @@ export class AppComponent {
 
   checkScreenSize() {
     this.isSmallScreen = window.innerWidth <= 800;
+  }
+
+  logout() {
+    this.authService.logout();
+    this.router.navigateByUrl('/view-all');
   }
 }

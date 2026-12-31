@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute } from '@angular/router';
+import { AuthService } from 'src/app/service/auth.service';
 import { CommentService } from 'src/app/service/comment.service';
 import { PostService } from 'src/app/service/post.service';
 
@@ -22,15 +23,17 @@ export class ViewPostComponent {
     private activatedRoute: ActivatedRoute,
     private matSnackBar: MatSnackBar,
     private fb:FormBuilder,
-    private commentService:CommentService
+    private commentService:CommentService,
+    private authService: AuthService
   ){}
 
   ngOnInit(){
     console.log(this.postId);
     this.getPostById();
 
+    const username = this.authService.getUsername();
     this.commentForm = this.fb.group({
-      postedBy: [null, Validators.required],
+      postedBy: [username, Validators.required],
       content: [null, Validators.required]
     }) 
   }
