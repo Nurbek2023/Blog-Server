@@ -30,4 +30,8 @@ export class PostService {
   searchByName(name:string):Observable<any>{
     return this.http.get(BASIC_URL+ `api/post/search/${name}`);
   }
+
+  deletePost(id:number):Observable<any>{
+    return this.http.delete(BASIC_URL + `api/post/${id}`);
+  }
 }

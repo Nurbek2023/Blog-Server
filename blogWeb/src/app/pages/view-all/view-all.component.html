@@ -28,6 +28,10 @@
       <button mat-button color="accent" [routerLink]="['/view-post', item.id]" class="view-post-btn">
         View Post <mat-icon>arrow_forward</mat-icon>
       </button>
+
+      <button mat-icon-button color="warn" aria-label="Delete" (click)="deletePost(item.id)">
+        <mat-icon>delete</mat-icon>
+      </button>
     </mat-card-actions>
   </mat-card>
 </div>

@@ -32,4 +32,18 @@ export class ViewAllComponent {
     return content.length > length ? content.substring(0, length) + '...' : content;
     }
 
+    deletePost(id: number){
+      const confirmed = window.confirm('Are you sure you want to delete this post?');
+      if(!confirmed){
+        return;
+      }
+
+      this.postService.deletePost(id).subscribe(() => {
+        this.allPosts = this.allPosts.filter((post: any) => post.id !== id);
+        this.snackBar.open('Post deleted', 'Ok', { duration: 3000 });
+      }, () => {
+        this.snackBar.open('Delete failed', 'Ok', { duration: 3000 });
+      });
+    }
+
 }
