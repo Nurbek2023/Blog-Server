@@ -34,4 +34,8 @@ export class PostService {
   deletePost(id:number):Observable<any>{
     return this.http.delete(BASIC_URL + `api/post/${id}`);
   }
+
+  updatePost(id:number, post:any):Observable<any>{
+    return this.http.put(BASIC_URL + `api/post/${id}`, post);
+  }
 }

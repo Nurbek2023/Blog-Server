@@ -22,6 +22,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Component, ViewChild } from '@angular/core';
 import { MatSidenav, MatSidenavModule } from '@angular/material/sidenav';
+import { EditPostComponent } from './pages/edit-post/edit-post.component';
 
 
 @NgModule({
@@ -30,7 +31,8 @@ import { MatSidenav, MatSidenavModule } from '@angular/material/sidenav';
     CreatePostComponent,
     ViewAllComponent,
     ViewPostComponent,
-    SearchByNameComponent
+    SearchByNameComponent,
+    EditPostComponent
   ],
   imports: [
     BrowserModule,
