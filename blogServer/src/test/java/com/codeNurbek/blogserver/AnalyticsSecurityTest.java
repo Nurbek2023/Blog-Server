@@ -23,6 +23,12 @@ class AnalyticsSecurityTest {
     }
 
     @Test
+    void feedEndpointRequiresJwt() throws Exception {
+        mockMvc.perform(get("/api/post/feed"))
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
     void postListStaysPublic() throws Exception {
         mockMvc.perform(get("/api/post"))
                 .andExpect(status().isOk());

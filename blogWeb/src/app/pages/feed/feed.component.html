@@ -1,0 +1,63 @@
+<div class="feed-page">
+  <div class="feed-header">
+    <h1>My Feed</h1>
+    <p>Posts from authors you follow, newest first.</p>
+  </div>
+
+  <div class="language-filters" role="group" aria-label="Filter feed by language">
+    <button mat-stroked-button type="button"
+      *ngFor="let filter of languageFilters"
+      [class.active]="selectedLanguage === filter.value"
+      (click)="filterByLanguage(filter.value)">
+      {{ filter.label }}
+    </button>
+  </div>
+
+  <p class="status-msg" *ngIf="loading">Loading your feed...</p>
+
+  <div class="posts-grid" *ngIf="!loading && feedPosts.length > 0; else emptyBlock">
+    <mat-card class="post-card" *ngFor="let item of feedPosts">
+      <mat-card-header>
+        <div mat-card-avatar class="post-avatar"></div>
+        <mat-card-title>{{ item.name }}</mat-card-title>
+        <mat-card-subtitle>
+          <app-author-follow [username]="item.postedBy" [showButton]="false"></app-author-follow>
+          | {{ item.date | date:'mediumDate' }} |
+          <span class="reading-time">{{ calculateReadingTime(item.content) }} min read</span>
+          <span class="language-badge" [matTooltip]="languageName(item.language)">{{ item.language || 'EN' }}</span>
+        </mat-card-subtitle>
+      </mat-card-header>
+
+      <img *ngIf="item.img" mat-card-image [src]="item.img" [alt]="item.name" class="post-image"/>
+
+      <mat-card-content>
+        {{ truncate(item.content, 300) }}
+      </mat-card-content>
+
+      <mat-card-actions>
+        <button mat-icon-button aria-label="Like" class="action-icon-btn">
+          <mat-icon>favorite</mat-icon>
+          <span class="action-count">{{ item.likeCount }}</span>
+        </button>
+
+        <button mat-icon-button aria-label="Views" class="action-icon-btn">
+          <mat-icon>remove_red_eye</mat-icon>
+          <span class="action-count">{{ item.viewCount }}</span>
+        </button>
+
+        <button mat-button [routerLink]="['/view-post', item.id]" class="view-post-btn">
+          View Post <mat-icon>arrow_forward</mat-icon>
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+
+  <ng-template #emptyBlock>
+    <div class="empty-state" *ngIf="!loading">
+      <mat-icon class="empty-icon">rss_feed</mat-icon>
+      <h2>Nothing here yet</h2>
+      <p>You are not following any authors yet, or they have not posted in this language.</p>
+      <button mat-raised-button color="primary" routerLink="/view-all">Discover Posts</button>
+    </div>
+  </ng-template>
+</div>

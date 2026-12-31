@@ -26,6 +26,9 @@ import { LoginComponent } from './pages/login/login.component';
 import { RegisterComponent } from './pages/register/register.component';
 import { AuthInterceptor } from './service/auth.interceptor';
 import { AnalyticsComponent } from './pages/analytics/analytics.component';
+import { FeedComponent } from './pages/feed/feed.component';
+import { AuthorProfileComponent } from './pages/author-profile/author-profile.component';
+import { AuthorFollowComponent } from './components/author-follow/author-follow.component';
 
 
 @NgModule({
@@ -38,7 +41,10 @@ import { AnalyticsComponent } from './pages/analytics/analytics.component';
     EditPostComponent,
     LoginComponent,
     RegisterComponent,
-    AnalyticsComponent
+    AnalyticsComponent,
+    FeedComponent,
+    AuthorProfileComponent,
+    AuthorFollowComponent
   ],
   imports: [
     BrowserModule,

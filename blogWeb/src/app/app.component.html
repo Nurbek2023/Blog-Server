@@ -15,6 +15,7 @@
     <a mat-button routerLink="/view-all" routerLinkActive="active-link">View All Posts</a>
     <a mat-button routerLink="/search-by-name" routerLinkActive="active-link">Search</a>
     <a mat-button routerLink="/analytics" routerLinkActive="active-link" *ngIf="authService.isLoggedIn()">Analytics</a>
+    <a mat-button routerLink="/feed" routerLinkActive="active-link" *ngIf="authService.isLoggedIn()">My Feed</a>
   </nav>
 
   <span class="spacer"></span>
@@ -37,6 +38,7 @@
       <a mat-list-item routerLink="/view-all" (click)="drawer.close()" routerLinkActive="active-link">View All Posts</a>
       <a mat-list-item routerLink="/search-by-name" (click)="drawer.close()" routerLinkActive="active-link">Search</a>
       <a mat-list-item routerLink="/analytics" (click)="drawer.close()" routerLinkActive="active-link" *ngIf="authService.isLoggedIn()">Analytics</a>
+      <a mat-list-item routerLink="/feed" (click)="drawer.close()" routerLinkActive="active-link" *ngIf="authService.isLoggedIn()">My Feed</a>
       <a mat-list-item routerLink="/login" (click)="drawer.close()" *ngIf="!authService.isLoggedIn()" routerLinkActive="active-link">Login</a>
       <a mat-list-item routerLink="/register" (click)="drawer.close()" *ngIf="!authService.isLoggedIn()" routerLinkActive="active-link">Register</a>
       <a mat-list-item (click)="logout(); drawer.close()" *ngIf="authService.isLoggedIn()">Logout ({{ authService.getUsername() }})</a>

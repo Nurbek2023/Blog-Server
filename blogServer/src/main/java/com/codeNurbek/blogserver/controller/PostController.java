@@ -20,9 +20,9 @@ public class PostController {
     private PostService postService;
 
     @PostMapping
-    public ResponseEntity<?> createPost(@RequestBody Post post){
+    public ResponseEntity<?> createPost(@RequestBody Post post, Authentication authentication){
         try {
-            Post createdPost = postService.createPost(post);
+            Post createdPost = postService.createPost(post, authentication.getName());
             return ResponseEntity.status(HttpStatus.CREATED).body(createdPost);
         }catch (Exception e){
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
@@ -33,6 +33,25 @@ public class PostController {
     public ResponseEntity<List<Post>> getAllPosts(@RequestParam(required = false) String language){
         try{
             return ResponseEntity.status(HttpStatus.OK).body(postService.getAllPosts(language));
+        }catch (Exception e){
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+        }
+    }
+
+    @GetMapping("/feed")
+    public ResponseEntity<List<Post>> getFeed(@RequestParam(required = false) String language,
+                                              Authentication authentication){
+        try{
+            return ResponseEntity.ok(postService.getFeed(authentication.getName(), language));
+        }catch (Exception e){
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+        }
+    }
+
+    @GetMapping("/author/{username}")
+    public ResponseEntity<List<Post>> getPostsByAuthor(@PathVariable String username){
+        try{
+            return ResponseEntity.ok(postService.getPostsByAuthor(username));
         }catch (Exception e){
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }

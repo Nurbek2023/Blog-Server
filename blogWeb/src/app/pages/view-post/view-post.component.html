@@ -4,7 +4,7 @@
             <div mat-card-avatar class="example-header-image"></div>
             <mat-card-title>{{postData.name}}</mat-card-title>
             <mat-card-subtitle>
-                Posted by: {{postData.postedBy}} | {{postData.date | date:'medium'}} |
+                Posted by: <app-author-follow [username]="postData.postedBy" [showButton]="true"></app-author-follow> | {{postData.date | date:'medium'}} |
                 <span class="reading-time">{{ calculateReadingTime(postData.content) }} min read</span>
                 <span class="language-badge">{{postData.language || 'EN'}}</span>
             </mat-card-subtitle>

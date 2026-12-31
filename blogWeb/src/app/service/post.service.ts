@@ -45,4 +45,13 @@ export class PostService {
   getMyAnalytics():Observable<AuthorAnalytics>{
     return this.http.get<AuthorAnalytics>(BASIC_URL + `api/post/analytics/me`);
   }
+
+  getFeed(language?: string):Observable<Post[]>{
+    const params = language ? new HttpParams().set('language', language) : undefined;
+    return this.http.get<Post[]>(BASIC_URL + `api/post/feed`, { params });
+  }
+
+  getPostsByAuthor(username:string):Observable<Post[]>{
+    return this.http.get<Post[]>(BASIC_URL + `api/post/author/${username}`);
+  }
 }

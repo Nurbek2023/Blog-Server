@@ -1,0 +1,17 @@
+<span class="author-follow">
+  <a class="author-name" [routerLink]="['/author', username]">{{ username }}</a>
+
+  <button *ngIf="canFollow && showButton"
+    mat-stroked-button
+    type="button"
+    class="follow-btn"
+    [class.following]="isFollowing"
+    [disabled]="busy"
+    (click)="toggleFollow()">
+    {{ isFollowing ? 'Following' : 'Follow' }}
+  </button>
+
+  <span class="follow-counts" *ngIf="status && showCounts">
+    {{ status.followersCount }} followers · {{ status.followingCount }} following
+  </span>
+</span>

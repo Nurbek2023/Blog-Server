@@ -9,6 +9,8 @@ import { LoginComponent } from './pages/login/login.component';
 import { RegisterComponent } from './pages/register/register.component';
 import { AuthGuard } from './service/auth.guard';
 import { AnalyticsComponent } from './pages/analytics/analytics.component';
+import { FeedComponent } from './pages/feed/feed.component';
+import { AuthorProfileComponent } from './pages/author-profile/author-profile.component';
 
 const routes: Routes = [
   {path:'', redirectTo:'/view-all', pathMatch:'full'},
@@ -18,6 +20,8 @@ const routes: Routes = [
   {path:'view-post/:id',component: ViewPostComponent},
   {path:'edit-post/:id',component: EditPostComponent, canActivate: [AuthGuard]},
   {path:'analytics',component: AnalyticsComponent, canActivate: [AuthGuard]},
+  {path:'feed',component: FeedComponent, canActivate: [AuthGuard]},
+  {path:'author/:username',component: AuthorProfileComponent},
   {path:'login',component: LoginComponent},
   {path:'register',component: RegisterComponent}
 ];

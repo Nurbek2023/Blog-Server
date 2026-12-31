@@ -1,0 +1,57 @@
+<div class="author-page">
+  <div class="author-header">
+    <div class="author-avatar">{{ username.charAt(0).toUpperCase() }}</div>
+    <div class="author-info">
+      <h1>{{ username }}</h1>
+      <app-author-follow [username]="username" [showButton]="true" [showCounts]="true"></app-author-follow>
+    </div>
+  </div>
+
+  <h2 class="posts-heading">Posts by {{ username }}</h2>
+
+  <p class="status-msg" *ngIf="loading">Loading posts...</p>
+
+  <div class="posts-grid" *ngIf="!loading && authorPosts.length > 0; else noPosts">
+    <mat-card class="post-card" *ngFor="let item of authorPosts">
+      <mat-card-header>
+        <div mat-card-avatar class="post-avatar"></div>
+        <mat-card-title>{{ item.name }}</mat-card-title>
+        <mat-card-subtitle>
+          {{ item.date | date:'mediumDate' }} |
+          <span class="reading-time">{{ calculateReadingTime(item.content) }} min read</span>
+          <span class="language-badge" [matTooltip]="languageName(item.language)">{{ item.language || 'EN' }}</span>
+        </mat-card-subtitle>
+      </mat-card-header>
+
+      <img *ngIf="item.img" mat-card-image [src]="item.img" [alt]="item.name" class="post-image"/>
+
+      <mat-card-content>
+        {{ truncate(item.content, 300) }}
+      </mat-card-content>
+
+      <mat-card-actions>
+        <button mat-icon-button aria-label="Like" class="action-icon-btn">
+          <mat-icon>favorite</mat-icon>
+          <span class="action-count">{{ item.likeCount }}</span>
+        </button>
+
+        <button mat-icon-button aria-label="Views" class="action-icon-btn">
+          <mat-icon>remove_red_eye</mat-icon>
+          <span class="action-count">{{ item.viewCount }}</span>
+        </button>
+
+        <button mat-button [routerLink]="['/view-post', item.id]" class="view-post-btn">
+          View Post <mat-icon>arrow_forward</mat-icon>
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+
+  <ng-template #noPosts>
+    <div class="empty-state" *ngIf="!loading">
+      <mat-icon class="empty-icon">article</mat-icon>
+      <h2>No posts yet</h2>
+      <p>This author has not published any posts.</p>
+    </div>
+  </ng-template>
+</div>

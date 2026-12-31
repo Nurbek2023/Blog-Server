@@ -1,0 +1,54 @@
+.author-follow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  vertical-align: middle;
+
+  .author-name {
+    color: #c4b8ff;
+    font-weight: 600;
+    font-size: 13px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: #6c5ce7;
+      text-decoration: underline;
+    }
+  }
+
+  .follow-btn {
+    margin-left: 6px;
+    padding: 2px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 24px;
+    min-width: 78px;
+    border-radius: 16px;
+    color: #c4b8ff;
+    border-color: rgba(108, 92, 231, 0.65);
+    background: transparent;
+
+    &:hover {
+      background: rgba(108, 92, 231, 0.12);
+    }
+
+    &.following {
+      background: #6c5ce7;
+      color: #ffffff;
+      border-color: #6c5ce7;
+    }
+
+    &.mat-mdc-progress-bar {
+      opacity: 0.6;
+    }
+  }
+
+  .follow-counts {
+    color: #9aa2b1;
+    font-size: 12px;
+    font-weight: 500;
+    margin-left: 6px;
+  }
+}

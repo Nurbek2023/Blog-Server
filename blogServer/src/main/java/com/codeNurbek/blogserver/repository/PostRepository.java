@@ -13,4 +13,10 @@ public interface PostRepository extends JpaRepository <Post,Long>{
     List<Post> findAllByLanguage(String language);
 
     List<Post> findAllByPostedBy(String postedBy);
+
+    List<Post> findByPostedByInOrderByDateDesc(List<String> postedBy);
+
+    List<Post> findByPostedByInAndLanguageOrderByDateDesc(List<String> postedBy, String language);
+
+    List<Post> findAllByPostedByOrderByDateDesc(String postedBy);
 }

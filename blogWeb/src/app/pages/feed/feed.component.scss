@@ -1,0 +1,129 @@
+.feed-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 28px 24px 48px;
+}
+
+.feed-header {
+  margin-bottom: 18px;
+
+  h1 {
+    margin: 0 0 4px;
+    font-size: 26px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  p {
+    margin: 0;
+    color: #8b93a3;
+    font-size: 14px;
+  }
+}
+
+.language-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
+
+  button {
+    background: #1a1d24;
+    color: #a7adba;
+    border-color: #2a2f3a;
+    font-weight: 600;
+    border-radius: 18px;
+
+    &.active {
+      background: #6c5ce7;
+      color: #ffffff;
+      border-color: #6c5ce7;
+    }
+
+    &:hover:not(.active) {
+      color: #ffffff;
+      background: #232733;
+    }
+  }
+}
+
+.posts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.post-card {
+  background: #1a1d24;
+  border: 1px solid #2a2f3a;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.post-avatar {
+  background: linear-gradient(135deg, #6c5ce7, #4834d4);
+  border-radius: 50%;
+}
+
+.post-image {
+  max-height: 200px;
+  object-fit: cover;
+}
+
+mat-card-content {
+  color: #a7adba;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.action-icon-btn {
+  color: #a7adba;
+
+  .action-count {
+    font-size: 12px;
+    margin-left: 4px;
+    vertical-align: middle;
+  }
+
+  &:hover {
+    color: #c4b8ff;
+  }
+}
+
+.view-post-btn {
+  color: #c4b8ff;
+  margin-left: auto;
+
+  &:hover {
+    background: rgba(108, 92, 231, 0.12);
+  }
+}
+
+.status-msg {
+  text-align: center;
+  color: #8b93a3;
+  margin-top: 40px;
+  font-size: 1.05rem;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: #8b93a3;
+
+  .empty-icon {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    color: #6c5ce7;
+  }
+
+  h2 {
+    color: #ffffff;
+    margin: 14px 0 6px;
+  }
+
+  p {
+    margin: 0 0 20px;
+  }
+}

@@ -2,8 +2,10 @@ package com.codeNurbek.blogserver.service;
 
 import com.codeNurbek.blogserver.dto.AuthorAnalytics;
 import com.codeNurbek.blogserver.entity.Comment;
+import com.codeNurbek.blogserver.entity.Follow;
 import com.codeNurbek.blogserver.entity.Post;
 import com.codeNurbek.blogserver.repository.CommentRepository;
+import com.codeNurbek.blogserver.repository.FollowRepository;
 import com.codeNurbek.blogserver.repository.PostRepository;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,7 +25,11 @@ public class PostServiceImpl implements PostService {
     @Autowired
     private CommentRepository commentRepository;
 
-    public Post createPost(Post post){
+    @Autowired
+    private FollowRepository followRepository;
+
+    public Post createPost(Post post, String username){
+        post.setPostedBy(username);
         post.setLikeCount(0);
         post.setViewCount(0);
         post.setDate(new Date());
@@ -90,7 +96,6 @@ public class PostServiceImpl implements PostService {
         existingPost.setContent(post.getContent());
         existingPost.setImg(post.getImg());
         existingPost.setTags(post.getTags());
-        existingPost.setPostedBy(post.getPostedBy());
         String updatedLanguage = post.getLanguage() == null || post.getLanguage().isBlank()
                 ? existingPost.getLanguage()
                 : post.getLanguage();
@@ -130,6 +135,26 @@ public class PostServiceImpl implements PostService {
                 bestPost.getName(),
                 bestPost.getViewCount()
         );
+    }
+
+    @Transactional(readOnly = true)
+    public List<Post> getFeed(String followerUsername, String language){
+        List<String> followedUsernames = followRepository.findByFollowerUsername(followerUsername).stream()
+                .map(Follow::getFollowingUsername)
+                .collect(Collectors.toList());
+        if(followedUsernames.isEmpty()){
+            return List.of();
+        }
+        if(language == null || language.isBlank()){
+            return postRepository.findByPostedByInOrderByDateDesc(followedUsernames);
+        }
+        return postRepository.findByPostedByInAndLanguageOrderByDateDesc(
+                followedUsernames, language.trim().toUpperCase());
+    }
+
+    @Transactional(readOnly = true)
+    public List<Post> getPostsByAuthor(String username){
+        return postRepository.findAllByPostedByOrderByDateDesc(username);
     }
 
     private String normalizeLanguage(String language){

@@ -1,8 +1,10 @@
 package com.codeNurbek.blogserver.service;
 
 import com.codeNurbek.blogserver.dto.AuthorAnalytics;
+import com.codeNurbek.blogserver.entity.Follow;
 import com.codeNurbek.blogserver.entity.Post;
 import com.codeNurbek.blogserver.repository.CommentRepository;
+import com.codeNurbek.blogserver.repository.FollowRepository;
 import com.codeNurbek.blogserver.repository.PostRepository;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -28,6 +30,9 @@ class PostServiceImplTest {
     @Mock
     private CommentRepository commentRepository;
 
+    @Mock
+    private FollowRepository followRepository;
+
     @InjectMocks
     private PostServiceImpl postService;
 
@@ -36,9 +41,21 @@ class PostServiceImplTest {
         Post post = new Post();
         when(postRepository.save(any(Post.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
-        Post created = postService.createPost(post);
+        Post created = postService.createPost(post, "alice");
 
         assertEquals("EN", created.getLanguage());
+        assertEquals("alice", created.getPostedBy());
+    }
+
+    @Test
+    void createPostOverridesClientPostedByWithAuthenticatedUsername() {
+        Post post = new Post();
+        post.setPostedBy("someoneElse");
+        when(postRepository.save(any(Post.class))).thenAnswer(invocation -> invocation.getArgument(0));
+
+        Post created = postService.createPost(post, "alice");
+
+        assertEquals("alice", created.getPostedBy());
     }
 
     @Test
@@ -47,7 +64,7 @@ class PostServiceImplTest {
         post.setLanguage("ky");
         when(postRepository.save(any(Post.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
-        Post created = postService.createPost(post);
+        Post created = postService.createPost(post, "alice");
 
         assertEquals("KY", created.getLanguage());
     }
@@ -95,6 +112,56 @@ class PostServiceImplTest {
         Post updated = postService.updatePost(1L, new Post());
 
         assertEquals("KY", updated.getLanguage());
+    }
+
+    @Test
+    void updatePostKeepsOriginalPostedBy() {
+        Post existing = new Post();
+        existing.setId(1L);
+        existing.setPostedBy("alice");
+        Post incoming = new Post();
+        incoming.setPostedBy("bob");
+        when(postRepository.findById(1L)).thenReturn(Optional.of(existing));
+        when(postRepository.save(any(Post.class))).thenAnswer(invocation -> invocation.getArgument(0));
+
+        Post updated = postService.updatePost(1L, incoming);
+
+        assertEquals("alice", updated.getPostedBy());
+    }
+
+    @Test
+    void feedReturnsEmptyWhenFollowingNobody() {
+        when(followRepository.findByFollowerUsername("alice")).thenReturn(List.of());
+
+        List<Post> feed = postService.getFeed("alice", null);
+
+        assertEquals(List.of(), feed);
+        org.mockito.Mockito.verifyNoInteractions(postRepository);
+    }
+
+    @Test
+    void feedQueriesFollowedAuthorsNewestFirstWithOptionalLanguage() {
+        Follow follow = new Follow();
+        follow.setFollowerUsername("alice");
+        follow.setFollowingUsername("bob");
+        when(followRepository.findByFollowerUsername("alice")).thenReturn(List.of(follow));
+        when(postRepository.findByPostedByInOrderByDateDesc(List.of("bob"))).thenReturn(List.of());
+        when(postRepository.findByPostedByInAndLanguageOrderByDateDesc(List.of("bob"), "KY")).thenReturn(List.of());
+
+        postService.getFeed("alice", null);
+        postService.getFeed("alice", "ky");
+
+        verify(postRepository).findByPostedByInOrderByDateDesc(List.of("bob"));
+        verify(postRepository).findByPostedByInAndLanguageOrderByDateDesc(List.of("bob"), "KY");
+    }
+
+    @Test
+    void getPostsByAuthorUsesNewestFirstQuery() {
+        when(postRepository.findAllByPostedByOrderByDateDesc("bob")).thenReturn(List.of());
+
+        postService.getPostsByAuthor("bob");
+
+        verify(postRepository).findAllByPostedByOrderByDateDesc("bob");
     }
 
     @Test

@@ -7,7 +7,7 @@ import java.util.List;
 
 public interface PostService {
 
-    Post createPost(Post post);
+    Post createPost(Post post, String username);
 
     List<Post> getAllPosts();
 
@@ -24,4 +24,8 @@ public interface PostService {
     public Post updatePost(Long postId, Post post);
 
     AuthorAnalytics getAuthorAnalytics(String username);
+
+    List<Post> getFeed(String followerUsername, String language);
+
+    List<Post> getPostsByAuthor(String username);
 }
