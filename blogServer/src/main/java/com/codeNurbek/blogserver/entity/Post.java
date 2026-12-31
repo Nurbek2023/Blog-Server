@@ -30,5 +30,7 @@ public class Post {
 
     private List<String> tags;
 
+    @Column(length = 10, columnDefinition = "varchar(10) default 'EN'")
+    private String language;
 
 }

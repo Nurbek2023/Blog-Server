@@ -9,4 +9,6 @@ import java.util.List;
 @Repository
 public interface PostRepository extends JpaRepository <Post,Long>{
     List<Post> findAllByNameContaining(String name);
+
+    List<Post> findAllByLanguage(String language);
 }

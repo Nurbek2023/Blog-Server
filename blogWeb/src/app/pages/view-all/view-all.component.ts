@@ -1,6 +1,9 @@
 import { Component } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { PostService } from 'src/app/service/post.service';
+import { DEFAULT_LANGUAGE, POST_LANGUAGES, Post, PostLanguage } from 'src/app/model/post.model';
+
+type LanguageFilter = '' | PostLanguage;
 
 @Component({
   selector: 'app-view-all',
@@ -9,22 +12,35 @@ import { PostService } from 'src/app/service/post.service';
 })
 export class ViewAllComponent {
 
-  allPosts:any;
+  allPosts: Post[] = [];
+  selectedLanguage: LanguageFilter = '';
+  languageFilters: { value: LanguageFilter; label: string }[] = [
+    { value: '', label: 'All' },
+    ...POST_LANGUAGES.map(lang => ({ value: lang.code, label: lang.label }))
+  ];
 
   constructor(private postService: PostService,
     private snackBar: MatSnackBar){}
 
     ngOnInit(){
-      this.getAllPosts();
+      this.loadPosts();
     }
 
-    getAllPosts(){
-      this.postService.getAllPosts().subscribe(res =>{
-        console.log(res);
+    filterByLanguage(language: LanguageFilter){
+      this.selectedLanguage = language;
+      this.loadPosts(language || undefined);
+    }
+
+    loadPosts(language?: string){
+      this.postService.getAllPosts(language).subscribe(res =>{
         this.allPosts = res;
       }, error => {
         this.snackBar.open("Something went wrong","Ok")
       })
+    }
+
+    languageName(code?: string): string {
+      return POST_LANGUAGES.find(lang => lang.code === (code || DEFAULT_LANGUAGE))?.label || 'English (EN)';
     }
 
     truncate(content: string, length = 300): string {
@@ -39,7 +55,7 @@ export class ViewAllComponent {
       }
 
       this.postService.deletePost(id).subscribe(() => {
-        this.allPosts = this.allPosts.filter((post: any) => post.id !== id);
+        this.allPosts = this.allPosts.filter((post: Post) => post.id !== id);
         this.snackBar.open('Post deleted', 'Ok', { duration: 3000 });
       }, () => {
         this.snackBar.open('Delete failed', 'Ok', { duration: 3000 });

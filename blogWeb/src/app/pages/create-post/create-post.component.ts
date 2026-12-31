@@ -4,6 +4,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router } from '@angular/router';
 import { AuthService } from 'src/app/service/auth.service';
 import { PostService } from 'src/app/service/post.service';
+import { DEFAULT_LANGUAGE, POST_LANGUAGES } from 'src/app/model/post.model';
 
 @Component({
   selector: 'app-create-post',
@@ -14,6 +15,7 @@ export class CreatePostComponent {
 
   postForm! : FormGroup;
   tags:string[] = [];
+  languages = POST_LANGUAGES;
 
   constructor(private fb: FormBuilder,
     private router: Router,
@@ -30,7 +32,8 @@ export class CreatePostComponent {
       name:[null, Validators.required],
       content:[null, [Validators.required, Validators.maxLength(5000)]],
       img: [null],
-      postedBy : [username, Validators.required]
+      postedBy : [username, Validators.required],
+      language: [DEFAULT_LANGUAGE, Validators.required]
     })
   }
 

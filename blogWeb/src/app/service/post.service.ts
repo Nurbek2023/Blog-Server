@@ -1,6 +1,7 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
+import { Post } from '../model/post.model';
 
 const BASIC_URL = 'http://localhost:8080/';
 
@@ -11,16 +12,17 @@ export class PostService {
 
   constructor(private http: HttpClient) { }
 
-  createNewPost(data:any):Observable<any>{
+  createNewPost(data: Post):Observable<any>{
     return this.http.post(BASIC_URL+ `api/post`, data);
   }
 
-  getAllPosts():Observable<any>{
-    return this.http.get(BASIC_URL+ `api/post`);
+  getAllPosts(language?: string):Observable<Post[]>{
+    const params = language ? new HttpParams().set('language', language) : undefined;
+    return this.http.get<Post[]>(BASIC_URL+ `api/post`, { params });
   }
 
-  getPostById(postId:number):Observable<any>{
-    return this.http.get(BASIC_URL+ `api/post/${postId}`);
+  getPostById(postId:number):Observable<Post>{
+    return this.http.get<Post>(BASIC_URL+ `api/post/${postId}`);
   }
 
   likePost(postId:number):Observable<any>{
@@ -35,7 +37,7 @@ export class PostService {
     return this.http.delete(BASIC_URL + `api/post/${id}`);
   }
 
-  updatePost(id:number, post:any):Observable<any>{
-    return this.http.put(BASIC_URL + `api/post/${id}`, post);
+  updatePost(id:number, post:Post):Observable<Post>{
+    return this.http.put<Post>(BASIC_URL + `api/post/${id}`, post);
   }
 }

@@ -3,6 +3,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute, Router } from '@angular/router';
 import { PostService } from 'src/app/service/post.service';
+import { DEFAULT_LANGUAGE, POST_LANGUAGES } from 'src/app/model/post.model';
 
 @Component({
   selector: 'app-edit-post',
@@ -14,6 +15,7 @@ export class EditPostComponent {
   postForm!: FormGroup;
   tags: string[] = [];
   postId!: number;
+  languages = POST_LANGUAGES;
 
   constructor(private fb: FormBuilder,
     private router: Router,
@@ -27,7 +29,8 @@ export class EditPostComponent {
       name: [null, Validators.required],
       content: [null, [Validators.required, Validators.maxLength(5000)]],
       img: [null],
-      postedBy: [null, Validators.required]
+      postedBy: [null, Validators.required],
+      language: [DEFAULT_LANGUAGE, Validators.required]
     });
 
     this.postId = Number(this.route.snapshot.params['id']);
@@ -40,7 +43,8 @@ export class EditPostComponent {
         name: res.name,
         content: res.content,
         img: res.img,
-        postedBy: res.postedBy
+        postedBy: res.postedBy,
+        language: res.language || DEFAULT_LANGUAGE
       });
       this.tags = res.tags || [];
     }, () => {

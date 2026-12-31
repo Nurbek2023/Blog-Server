@@ -25,12 +25,20 @@ public class PostServiceImpl implements PostService {
         post.setLikeCount(0);
         post.setViewCount(0);
         post.setDate(new Date());
+        post.setLanguage(normalizeLanguage(post.getLanguage()));
 
         return postRepository.save(post);
     }
 
     public List<Post> getAllPosts(){
         return postRepository.findAll();
+    }
+
+    public List<Post> getAllPosts(String language){
+        if(language == null || language.isBlank()){
+            return postRepository.findAll();
+        }
+        return postRepository.findAllByLanguage(language.trim().toUpperCase());
     }
 
     public Post getPostById(Long postId){
@@ -81,7 +89,22 @@ public class PostServiceImpl implements PostService {
         existingPost.setImg(post.getImg());
         existingPost.setTags(post.getTags());
         existingPost.setPostedBy(post.getPostedBy());
+        String updatedLanguage = post.getLanguage() == null || post.getLanguage().isBlank()
+                ? existingPost.getLanguage()
+                : post.getLanguage();
+        existingPost.setLanguage(normalizeLanguage(updatedLanguage));
 
         return postRepository.save(existingPost);
+    }
+
+    private String normalizeLanguage(String language){
+        if(language == null || language.isBlank()){
+            return "EN";
+        }
+        String normalized = language.trim().toUpperCase();
+        return switch (normalized) {
+            case "KY", "RU", "EN" -> normalized;
+            default -> "EN";
+        };
     }
 }

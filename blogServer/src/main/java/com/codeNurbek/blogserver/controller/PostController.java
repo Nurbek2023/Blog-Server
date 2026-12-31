@@ -29,9 +29,9 @@ public class PostController {
     }
 
     @GetMapping
-    public ResponseEntity<List<Post>> getAllPosts(){
+    public ResponseEntity<List<Post>> getAllPosts(@RequestParam(required = false) String language){
         try{
-            return ResponseEntity.status(HttpStatus.OK).body(postService.getAllPosts());
+            return ResponseEntity.status(HttpStatus.OK).body(postService.getAllPosts(language));
         }catch (Exception e){
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }

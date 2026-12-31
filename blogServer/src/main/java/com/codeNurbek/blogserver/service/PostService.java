@@ -10,6 +10,8 @@ public interface PostService {
 
     List<Post> getAllPosts();
 
+    List<Post> getAllPosts(String language);
+
     public Post getPostById(Long postId);
 
     public void likePost(Long postId);

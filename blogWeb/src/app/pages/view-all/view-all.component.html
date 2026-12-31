@@ -1,10 +1,20 @@
-<div class="posts-grid" *ngIf="allPosts?.length > 0; else noPosts">
+<div class="language-filters" role="group" aria-label="Filter posts by language">
+  <button mat-stroked-button type="button"
+    *ngFor="let filter of languageFilters"
+    [class.active]="selectedLanguage === filter.value"
+    (click)="filterByLanguage(filter.value)">
+    {{ filter.label }}
+  </button>
+</div>
+
+<div class="posts-grid" *ngIf="allPosts.length > 0; else noPosts">
   <mat-card class="post-card" *ngFor="let item of allPosts">
     <mat-card-header>
       <div mat-card-avatar class="post-avatar"></div>
       <mat-card-title>{{ item.name }}</mat-card-title>
       <mat-card-subtitle>
         Posted By: {{ item.postedBy }} | {{ item.date | date:'mediumDate' }}
+        <span class="language-badge" [matTooltip]="languageName(item.language)">{{ item.language || 'EN' }}</span>
       </mat-card-subtitle>
     </mat-card-header>
 
@@ -33,7 +43,7 @@
         <mat-icon>edit</mat-icon>
       </button>
 
-      <button mat-icon-button aria-label="Delete" (click)="deletePost(item.id)" class="action-icon-btn">
+      <button mat-icon-button aria-label="Delete" (click)="deletePost(item.id!)" class="action-icon-btn">
         <mat-icon>delete</mat-icon>
       </button>
     </mat-card-actions>

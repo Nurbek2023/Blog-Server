@@ -23,6 +23,15 @@
                 </mat-form-field>
 
                 <mat-form-field appearance="fill">
+                    <mat-label>Language</mat-label>
+                    <mat-select formControlName="language">
+                        <mat-option *ngFor="let lang of languages" [value]="lang.code">
+                            {{ lang.label }}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+
+                <mat-form-field appearance="fill">
                     <mat-label>Tags</mat-label>
                     <mat-chip-grid #chipGrid aria-label="Enter tags">
                         <mat-chip-row *ngFor="let tag of tags; let i = index" (removed)="remove(tag)">
