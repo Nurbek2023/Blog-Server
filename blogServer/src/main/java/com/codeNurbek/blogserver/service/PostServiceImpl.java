@@ -1,10 +1,13 @@
 package com.codeNurbek.blogserver.service;
 
+import com.codeNurbek.blogserver.entity.Comment;
 import com.codeNurbek.blogserver.entity.Post;
+import com.codeNurbek.blogserver.repository.CommentRepository;
 import com.codeNurbek.blogserver.repository.PostRepository;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Date;
 import java.util.List;
@@ -14,6 +17,9 @@ import java.util.Optional;
 public class PostServiceImpl implements PostService {
     @Autowired
     private PostRepository postRepository;
+
+    @Autowired
+    private CommentRepository commentRepository;
 
     public Post createPost(Post post){
         post.setLikeCount(0);
@@ -51,5 +57,18 @@ public class PostServiceImpl implements PostService {
 
     public List<Post> searchByName(String name){
         return postRepository.findAllByNameContaining(name);
+    }
+
+    @Transactional
+    public void deletePost(Long postId){
+        Post post = postRepository.findById(postId)
+                .orElseThrow(() -> new EntityNotFoundException("Post not found with id: " + postId));
+
+        List<Comment> comments = commentRepository.findByPostId(postId);
+        if(comments != null && !comments.isEmpty()){
+            commentRepository.deleteAll(comments);
+        }
+
+        postRepository.delete(post);
     }
 }

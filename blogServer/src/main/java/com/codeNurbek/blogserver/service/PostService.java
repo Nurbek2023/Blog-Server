@@ -15,4 +15,6 @@ public interface PostService {
     public void likePost(Long postId);
 
     public List<Post> searchByName(String name);
+
+    public void deletePost(Long postId);
 }
