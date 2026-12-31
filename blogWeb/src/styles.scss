@@ -1,4 +1,50 @@
-/* You can add global styles to this file, and also import other style files */
-
+/* Global styles */
 html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  background: #0f1115;
+  color: #e6e8ee;
+}
+
+a {
+  color: inherit;
+}
+
+/* Keep Material surfaces aligned with dark theme */
+.mat-mdc-card,
+.mat-mdc-dialog-container .mdc-dialog__surface,
+.mat-mdc-menu-panel,
+.mat-mdc-select-panel {
+  background: #1a1d24 !important;
+  color: #e6e8ee !important;
+}
+
+.mat-mdc-form-field-subscript-wrapper {
+  color: #a7adba;
+}
+
+.mdc-text-field--filled:not(.mdc-text-field--disabled) {
+  background-color: #1f232c !important;
+}
+
+.mdc-text-field--filled:not(.mdc-text-field--disabled) .mdc-text-field__input,
+.mdc-text-field--filled:not(.mdc-text-field--disabled) .mdc-floating-label,
+.mat-mdc-select-value,
+.mat-mdc-select-arrow {
+  color: #e6e8ee !important;
+}
+
+.mdc-text-field--filled:not(.mdc-text-field--disabled) .mdc-line-ripple::before {
+  border-bottom-color: #3a4150 !important;
+}
+
+.mdc-text-field--filled:not(.mdc-text-field--disabled) .mdc-line-ripple::after {
+  border-bottom-color: #6c5ce7 !important;
+}
+
+.mat-mdc-raised-button.mat-primary {
+  background-color: #6c5ce7 !important;
+  color: #fff !important;
+}

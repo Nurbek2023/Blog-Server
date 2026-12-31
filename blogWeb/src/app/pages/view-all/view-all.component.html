@@ -8,32 +8,32 @@
       </mat-card-subtitle>
     </mat-card-header>
 
-    <img mat-card-image [src]="item.img" [alt]="item.name" class="post-image"/>
+    <img *ngIf="item.img" mat-card-image [src]="item.img" [alt]="item.name" class="post-image"/>
 
     <mat-card-content>
       {{ truncate(item.content, 300) }}
     </mat-card-content>
 
     <mat-card-actions>
-        <button mat-icon-button color="warn" aria-label="Like">
+        <button mat-icon-button aria-label="Like" class="action-icon-btn">
         <mat-icon>favorite</mat-icon>
         <span class="action-count">{{ item.likeCount }}</span>
         </button>
 
-        <button mat-icon-button color="primary" aria-label="Views">
+        <button mat-icon-button aria-label="Views" class="action-icon-btn">
         <mat-icon>remove_red_eye</mat-icon>
         <span class="action-count">{{ item.viewCount }}</span>
         </button>
 
-      <button mat-button color="accent" [routerLink]="['/view-post', item.id]" class="view-post-btn">
+      <button mat-button [routerLink]="['/view-post', item.id]" class="view-post-btn">
         View Post <mat-icon>arrow_forward</mat-icon>
       </button>
 
-      <button mat-icon-button color="primary" aria-label="Edit" [routerLink]="['/edit-post', item.id]">
+      <button mat-icon-button aria-label="Edit" [routerLink]="['/edit-post', item.id]" class="action-icon-btn">
         <mat-icon>edit</mat-icon>
       </button>
 
-      <button mat-icon-button color="warn" aria-label="Delete" (click)="deletePost(item.id)">
+      <button mat-icon-button aria-label="Delete" (click)="deletePost(item.id)" class="action-icon-btn">
         <mat-icon>delete</mat-icon>
       </button>
     </mat-card-actions>

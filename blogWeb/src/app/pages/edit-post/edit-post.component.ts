@@ -26,7 +26,7 @@ export class EditPostComponent {
     this.postForm = this.fb.group({
       name: [null, Validators.required],
       content: [null, [Validators.required, Validators.maxLength(5000)]],
-      img: [null, Validators.required],
+      img: [null],
       postedBy: [null, Validators.required]
     });
 
