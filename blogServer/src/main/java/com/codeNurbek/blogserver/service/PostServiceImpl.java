@@ -71,4 +71,17 @@ public class PostServiceImpl implements PostService {
 
         postRepository.delete(post);
     }
+
+    public Post updatePost(Long postId, Post post){
+        Post existingPost = postRepository.findById(postId)
+                .orElseThrow(() -> new EntityNotFoundException("Post not found with id: " + postId));
+
+        existingPost.setName(post.getName());
+        existingPost.setContent(post.getContent());
+        existingPost.setImg(post.getImg());
+        existingPost.setTags(post.getTags());
+        existingPost.setPostedBy(post.getPostedBy());
+
+        return postRepository.save(existingPost);
+    }
 }
