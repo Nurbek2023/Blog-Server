@@ -1,29 +1,125 @@
-mat-card{
-    padding: 10px;
-}
-
-.example-header-image{
-    background-image: url('https://material.angular.io/assets/img/examples/shiba1.jpg');
-    background-size: cover;
-}
-
-mat-card-footer{
-    margin-left: 20px;
-}
-
-.post-img{
-    width: 300px;
-    height: 200px;
-    object-fit: cover;
-    margin-top: 15px;
+:host {
+  display: block;
+  padding: 24px;
 }
 
 .search-form{
     text-align: center;
-    margin-top: 10px;
+    margin: 0 auto 24px;
+    max-width: 900px;
+}
+
+.search-input{
+    width: 100%;
+    max-width: 700px;
+}
+
+:host ::ng-deep .search-input .mdc-text-field--outlined .mdc-notched-outline__leading,
+:host ::ng-deep .search-input .mdc-text-field--outlined .mdc-notched-outline__notch,
+:host ::ng-deep .search-input .mdc-text-field--outlined .mdc-notched-outline__trailing {
+  border-color: #3a4150 !important;
+}
+
+:host ::ng-deep .search-input .mdc-text-field--outlined:not(.mdc-text-field--disabled) {
+  background-color: #11141a;
+}
+
+:host ::ng-deep .search-input .mdc-text-field--outlined .mdc-floating-label,
+:host ::ng-deep .search-input .mdc-text-field--outlined .mdc-text-field__input,
+:host ::ng-deep .search-input .mat-mdc-icon-button,
+:host ::ng-deep .search-input .mat-icon {
+  color: #d6dae3 !important;
+}
+
+:host ::ng-deep .search-input .mdc-text-field--outlined .mdc-floating-label {
+  color: #a7adba !important;
 }
 
 .empty{
     text-align: center;
-    margin-top: 100px;
+    margin: 60px auto 0;
+    max-width: 900px;
+    color: #a7adba;
+    font-size: 18px;
+}
+
+.empty .icon{
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    color: #6c5ce7;
+    margin-bottom: 10px;
+}
+
+.card-container{
+    max-width: 900px;
+    margin: 0 auto 24px;
+}
+
+mat-card{
+    padding: 0;
+    background: #1a1d24;
+    border: 1px solid #2a2f3a;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    color: #d6dae3;
+    overflow: hidden;
+}
+
+mat-card-header{
+    padding: 20px 20px 10px;
+}
+
+.example-header-image{
+    background: linear-gradient(135deg, #6c5ce7, #3b82f6);
+    background-size: cover;
+    border-radius: 50%;
+}
+
+mat-card-title{
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+mat-card-subtitle{
+    color: #a7adba;
+    font-size: 13px;
+}
+
+.post-img{
+    width: 100%;
+    max-width: 300px;
+    height: 200px;
+    object-fit: cover;
+    margin: 10px;
+    border-radius: 12px;
+    display: block;
+}
+
+mat-card-content{
+    color: #a7adba;
+    font-size: 16px;
+    line-height: 1.7;
+    padding: 16px 20px;
+}
+
+mat-card-actions{
+    padding: 0 20px 20px;
+}
+
+:host ::ng-deep .mat-mdc-raised-button.mat-primary {
+  background-color: #6c5ce7 !important;
+  color: #fff !important;
+}
+
+:host ::ng-deep .mat-grid-tile-content{
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+hr{
+  border: 0;
+  border-top: 1px solid #2a2f3a;
+  margin: 0 20px;
 }

@@ -1,11 +1,11 @@
 <div *ngIf = "postData" class="card-container">
-    <mat-card>
+    <mat-card class="post-card">
         <mat-card-header>
-            <div mat-card-avatar = "example-header-image"></div>
+            <div mat-card-avatar class="example-header-image"></div>
             <mat-card-title>{{postData.name}}</mat-card-title>
-            <mat-card-subtitle>postedBy:{{postData.postedBy}} | Posted On{{postData.date | date:'medium'}}</mat-card-subtitle>
+            <mat-card-subtitle>Posted by: {{postData.postedBy}} | {{postData.date | date:'medium'}}</mat-card-subtitle>
         </mat-card-header>
-        <img mat-card-image [src]="postData.img" height="300px" class="img" alt="Card Image" />
+        <img *ngIf="postData.img" mat-card-image [src]="postData.img" class="img" alt="Card Image" />
         <mat-card-content>
             {{postData.content}}
         </mat-card-content>

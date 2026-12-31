@@ -1,14 +1,49 @@
+:host {
+  display: block;
+}
+
 .center-card{
-    max-width: 680px;
+    max-width: 900px;
     margin: 24px auto;
     padding: 28px;
     background: #1a1d24;
     border: 1px solid #2a2f3a;
     border-radius: 16px;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
-    color: #e6e8ee;
+    color: #d6dae3;
 }
 
 mat-form-field{
     width: 100%;
+}
+
+:host ::ng-deep .mdc-text-field--filled:not(.mdc-text-field--disabled) {
+  background-color: #11141a !important;
+}
+
+:host ::ng-deep .mdc-text-field--filled:not(.mdc-text-field--disabled) .mdc-floating-label,
+:host ::ng-deep .mdc-text-field--filled:not(.mdc-text-field--disabled) .mdc-text-field__input,
+:host ::ng-deep .mat-mdc-select-value,
+:host ::ng-deep .mat-mdc-select-arrow {
+  color: #ffffff !important;
+}
+
+:host ::ng-deep .mdc-text-field--filled:not(.mdc-text-field--disabled) .mdc-floating-label {
+  color: #a7adba !important;
+}
+
+:host ::ng-deep .mat-mdc-chip-row {
+  background: #15181f !important;
+  border: 1px solid #6c5ce7 !important;
+}
+
+:host ::ng-deep .mat-mdc-chip-row .mdc-evolution-chip__text-label,
+:host ::ng-deep .mat-mdc-chip-row .mat-mdc-chip-remove {
+  color: #d6dae3 !important;
+}
+
+:host ::ng-deep .mat-mdc-raised-button.mat-primary {
+  background-color: #6c5ce7 !important;
+  color: #fff !important;
+  min-width: 160px;
 }
