@@ -1,5 +1,6 @@
 package com.codeNurbek.blogserver.service;
 
+import com.codeNurbek.blogserver.dto.AuthorAnalytics;
 import com.codeNurbek.blogserver.entity.Comment;
 import com.codeNurbek.blogserver.entity.Post;
 import com.codeNurbek.blogserver.repository.CommentRepository;
@@ -12,6 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.Date;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Service
 public class PostServiceImpl implements PostService {
@@ -95,6 +97,39 @@ public class PostServiceImpl implements PostService {
         existingPost.setLanguage(normalizeLanguage(updatedLanguage));
 
         return postRepository.save(existingPost);
+    }
+
+    @Transactional(readOnly = true)
+    public AuthorAnalytics getAuthorAnalytics(String username){
+        List<Post> posts = postRepository.findAllByPostedBy(username);
+        if(posts.isEmpty()){
+            return new AuthorAnalytics(0, 0, 0, 0, null, 0);
+        }
+
+        long totalViews = 0;
+        long totalLikes = 0;
+        Post bestPost = posts.get(0);
+        for(Post post : posts){
+            totalViews += post.getViewCount();
+            totalLikes += post.getLikeCount();
+            if(post.getViewCount() > bestPost.getViewCount()){
+                bestPost = post;
+            }
+        }
+
+        List<Long> postIds = posts.stream()
+                .map(Post::getId)
+                .collect(Collectors.toList());
+        long totalComments = commentRepository.countByPostIdIn(postIds);
+
+        return new AuthorAnalytics(
+                posts.size(),
+                totalViews,
+                totalLikes,
+                totalComments,
+                bestPost.getName(),
+                bestPost.getViewCount()
+        );
     }
 
     private String normalizeLanguage(String language){

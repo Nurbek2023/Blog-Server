@@ -5,6 +5,7 @@ import { ActivatedRoute } from '@angular/router';
 import { AuthService } from 'src/app/service/auth.service';
 import { CommentService } from 'src/app/service/comment.service';
 import { PostService } from 'src/app/service/post.service';
+import { calculateReadingTime } from 'src/app/util/reading-time';
 
 @Component({
   selector: 'app-view-post',
@@ -16,6 +17,7 @@ export class ViewPostComponent {
   postId = this.activatedRoute.snapshot.params['id'];
   postData :any;
   comments:any;
+  calculateReadingTime = calculateReadingTime;
 
   commentForm!: FormGroup;
 

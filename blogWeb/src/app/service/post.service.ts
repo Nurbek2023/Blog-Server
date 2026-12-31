@@ -2,6 +2,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Post } from '../model/post.model';
+import { AuthorAnalytics } from '../model/analytics.model';
 
 const BASIC_URL = 'http://localhost:8080/';
 
@@ -39,5 +40,9 @@ export class PostService {
 
   updatePost(id:number, post:Post):Observable<Post>{
     return this.http.put<Post>(BASIC_URL + `api/post/${id}`, post);
+  }
+
+  getMyAnalytics():Observable<AuthorAnalytics>{
+    return this.http.get<AuthorAnalytics>(BASIC_URL + `api/post/analytics/me`);
   }
 }

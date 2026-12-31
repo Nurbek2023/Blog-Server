@@ -1,5 +1,6 @@
 package com.codeNurbek.blogserver.service;
 
+import com.codeNurbek.blogserver.dto.AuthorAnalytics;
 import com.codeNurbek.blogserver.entity.Post;
 
 import java.util.List;
@@ -21,4 +22,6 @@ public interface PostService {
     public void deletePost(Long postId);
 
     public Post updatePost(Long postId, Post post);
+
+    AuthorAnalytics getAuthorAnalytics(String username);
 }

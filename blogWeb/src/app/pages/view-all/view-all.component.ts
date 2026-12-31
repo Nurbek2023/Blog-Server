@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { PostService } from 'src/app/service/post.service';
 import { DEFAULT_LANGUAGE, POST_LANGUAGES, Post, PostLanguage } from 'src/app/model/post.model';
+import { calculateReadingTime } from 'src/app/util/reading-time';
 
 type LanguageFilter = '' | PostLanguage;
 
@@ -13,6 +14,7 @@ type LanguageFilter = '' | PostLanguage;
 export class ViewAllComponent {
 
   allPosts: Post[] = [];
+  calculateReadingTime = calculateReadingTime;
   selectedLanguage: LanguageFilter = '';
   languageFilters: { value: LanguageFilter; label: string }[] = [
     { value: '', label: 'All' },

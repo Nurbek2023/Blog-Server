@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { PostService } from 'src/app/service/post.service';
+import { calculateReadingTime } from 'src/app/util/reading-time';
 
 @Component({
   selector: 'app-search-by-name',
@@ -11,6 +12,7 @@ export class SearchByNameComponent {
 
   result:any = [];
   name:any = "";
+  calculateReadingTime = calculateReadingTime;
 
   constructor(private postService:PostService,
     private snackBar:MatSnackBar,

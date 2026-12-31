@@ -1,5 +1,6 @@
 package com.codeNurbek.blogserver.service;
 
+import com.codeNurbek.blogserver.dto.AuthorAnalytics;
 import com.codeNurbek.blogserver.entity.Post;
 import com.codeNurbek.blogserver.repository.CommentRepository;
 import com.codeNurbek.blogserver.repository.PostRepository;
@@ -14,6 +15,7 @@ import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyCollection;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -93,5 +95,48 @@ class PostServiceImplTest {
         Post updated = postService.updatePost(1L, new Post());
 
         assertEquals("KY", updated.getLanguage());
+    }
+
+    @Test
+    void authorAnalyticsReturnsZerosForUserWithNoPosts() {
+        when(postRepository.findAllByPostedBy("nobody")).thenReturn(List.of());
+
+        AuthorAnalytics analytics = postService.getAuthorAnalytics("nobody");
+
+        assertEquals(0, analytics.getTotalPosts());
+        assertEquals(0, analytics.getTotalViews());
+        assertEquals(0, analytics.getTotalLikes());
+        assertEquals(0, analytics.getTotalComments());
+        assertEquals(null, analytics.getBestPostTitle());
+        assertEquals(0, analytics.getBestPostViews());
+    }
+
+    @Test
+    void authorAnalyticsSumsViewsLikesCommentsAndFindsBestPost() {
+        Post first = new Post();
+        first.setId(1L);
+        first.setName("First");
+        first.setPostedBy("author");
+        first.setViewCount(10);
+        first.setLikeCount(2);
+
+        Post second = new Post();
+        second.setId(2L);
+        second.setName("Second");
+        second.setPostedBy("author");
+        second.setViewCount(25);
+        second.setLikeCount(3);
+
+        when(postRepository.findAllByPostedBy("author")).thenReturn(List.of(first, second));
+        when(commentRepository.countByPostIdIn(anyCollection())).thenReturn(4L);
+
+        AuthorAnalytics analytics = postService.getAuthorAnalytics("author");
+
+        assertEquals(2, analytics.getTotalPosts());
+        assertEquals(35, analytics.getTotalViews());
+        assertEquals(5, analytics.getTotalLikes());
+        assertEquals(4, analytics.getTotalComments());
+        assertEquals("Second", analytics.getBestPostTitle());
+        assertEquals(25, analytics.getBestPostViews());
     }
 }

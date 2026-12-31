@@ -6,6 +6,7 @@ import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -32,6 +33,15 @@ public class PostController {
     public ResponseEntity<List<Post>> getAllPosts(@RequestParam(required = false) String language){
         try{
             return ResponseEntity.status(HttpStatus.OK).body(postService.getAllPosts(language));
+        }catch (Exception e){
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+        }
+    }
+
+    @GetMapping("/analytics/me")
+    public ResponseEntity<?> getMyAnalytics(Authentication authentication){
+        try{
+            return ResponseEntity.ok(postService.getAuthorAnalytics(authentication.getName()));
         }catch (Exception e){
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }

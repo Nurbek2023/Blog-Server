@@ -25,6 +25,7 @@ import { EditPostComponent } from './pages/edit-post/edit-post.component';
 import { LoginComponent } from './pages/login/login.component';
 import { RegisterComponent } from './pages/register/register.component';
 import { AuthInterceptor } from './service/auth.interceptor';
+import { AnalyticsComponent } from './pages/analytics/analytics.component';
 
 
 @NgModule({
@@ -36,7 +37,8 @@ import { AuthInterceptor } from './service/auth.interceptor';
     SearchByNameComponent,
     EditPostComponent,
     LoginComponent,
-    RegisterComponent
+    RegisterComponent,
+    AnalyticsComponent
   ],
   imports: [
     BrowserModule,

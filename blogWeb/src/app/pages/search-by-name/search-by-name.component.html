@@ -22,7 +22,8 @@
             <div mat-card-avatar class="example-header-image"></div>
             <mat-card-title>{{item.name}}</mat-card-title>
             <mat-card-subtitle>
-                Posted By :{{item.postedBy}} | Posted on : {{item.date | date:'medium'}}
+                Posted By :{{item.postedBy}} | Posted on : {{item.date | date:'medium'}} |
+                <span class="reading-time">{{ calculateReadingTime(item.content) }} min read</span>
                 <span class="language-badge">{{ item.language || 'EN' }}</span>
             </mat-card-subtitle>
         </mat-card-header>

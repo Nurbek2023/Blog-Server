@@ -13,7 +13,8 @@
       <div mat-card-avatar class="post-avatar"></div>
       <mat-card-title>{{ item.name }}</mat-card-title>
       <mat-card-subtitle>
-        Posted By: {{ item.postedBy }} | {{ item.date | date:'mediumDate' }}
+        Posted By: {{ item.postedBy }} | {{ item.date | date:'mediumDate' }} |
+        <span class="reading-time">{{ calculateReadingTime(item.content) }} min read</span>
         <span class="language-badge" [matTooltip]="languageName(item.language)">{{ item.language || 'EN' }}</span>
       </mat-card-subtitle>
     </mat-card-header>

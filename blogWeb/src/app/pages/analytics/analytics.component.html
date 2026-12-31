@@ -1,0 +1,48 @@
+<div class="analytics-page">
+  <div class="analytics-header">
+    <h1>Author Analytics</h1>
+    <p *ngIf="username">Your writing stats for {{ username }}</p>
+  </div>
+
+  <div class="stats-grid" *ngIf="analytics; else statusBlock">
+    <mat-card class="stat-card">
+      <mat-icon class="stat-icon">article</mat-icon>
+      <div class="stat-label">Total Posts</div>
+      <div class="stat-value">{{ analytics.totalPosts }}</div>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-icon class="stat-icon">visibility</mat-icon>
+      <div class="stat-label">Total Views</div>
+      <div class="stat-value">{{ analytics.totalViews }}</div>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-icon class="stat-icon">favorite</mat-icon>
+      <div class="stat-label">Total Likes</div>
+      <div class="stat-value">{{ analytics.totalLikes }}</div>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-icon class="stat-icon">comment</mat-icon>
+      <div class="stat-label">Total Comments</div>
+      <div class="stat-value">{{ analytics.totalComments }}</div>
+    </mat-card>
+  </div>
+
+  <mat-card class="best-post-card" *ngIf="analytics">
+    <div class="best-post-label">
+      <mat-icon>star</mat-icon>
+      Best Post
+    </div>
+    <div class="best-post-title" [class.muted]="!analytics.bestPostTitle">
+      {{ analytics.bestPostTitle || 'No posts yet' }}
+    </div>
+    <div class="best-post-views">{{ analytics.bestPostViews }} views</div>
+  </mat-card>
+
+  <ng-template #statusBlock>
+    <p class="status-msg" *ngIf="error">Could not load analytics.</p>
+    <p class="status-msg" *ngIf="!error">Loading analytics...</p>
+  </ng-template>
+</div>
