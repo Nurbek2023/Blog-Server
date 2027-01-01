@@ -2,6 +2,8 @@ package com.codeNurbek.blogserver.controller;
 
 import com.codeNurbek.blogserver.entity.Post;
 import com.codeNurbek.blogserver.service.PostService;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -14,12 +16,14 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/post")
 @CrossOrigin(origins = "*")
+@Tag(name = "Posts")
 public class PostController {
 
     @Autowired
     private PostService postService;
 
     @PostMapping
+    @SecurityRequirement(name = "bearerAuth")
     public ResponseEntity<?> createPost(@RequestBody Post post, Authentication authentication){
         try {
             Post createdPost = postService.createPost(post, authentication.getName());
@@ -39,6 +43,7 @@ public class PostController {
     }
 
     @GetMapping("/feed")
+    @SecurityRequirement(name = "bearerAuth")
     public ResponseEntity<List<Post>> getFeed(@RequestParam(required = false) String language,
                                               Authentication authentication){
         try{
@@ -58,6 +63,7 @@ public class PostController {
     }
 
     @GetMapping("/analytics/me")
+    @SecurityRequirement(name = "bearerAuth")
     public ResponseEntity<?> getMyAnalytics(Authentication authentication){
         try{
             return ResponseEntity.ok(postService.getAuthorAnalytics(authentication.getName()));
@@ -78,6 +84,7 @@ public class PostController {
     }
 
     @PutMapping("/{postId}/like")
+    @SecurityRequirement(name = "bearerAuth")
     public ResponseEntity<?> likePost(@PathVariable Long postId){
         try{
             postService.likePost(postId);
@@ -97,6 +104,7 @@ public class PostController {
     }
 
     @DeleteMapping("/{postId}")
+    @SecurityRequirement(name = "bearerAuth")
     public ResponseEntity<?> deletePost(@PathVariable Long postId){
         try{
             postService.deletePost(postId);
@@ -109,6 +117,7 @@ public class PostController {
     }
 
     @PutMapping("/{postId}")
+    @SecurityRequirement(name = "bearerAuth")
     public ResponseEntity<?> updatePost(@PathVariable Long postId, @RequestBody Post post){
         try{
             Post updatedPost = postService.updatePost(postId, post);

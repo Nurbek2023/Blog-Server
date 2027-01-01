@@ -4,6 +4,7 @@ import com.codeNurbek.blogserver.dto.AuthResponse;
 import com.codeNurbek.blogserver.dto.LoginRequest;
 import com.codeNurbek.blogserver.dto.RegisterRequest;
 import com.codeNurbek.blogserver.service.AuthService;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
@@ -23,6 +24,7 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/auth")
+@Tag(name = "Auth")
 public class AuthController {
 
     private final AuthService authService;

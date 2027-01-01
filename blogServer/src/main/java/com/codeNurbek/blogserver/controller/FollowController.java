@@ -1,6 +1,8 @@
 package com.codeNurbek.blogserver.controller;
 
 import com.codeNurbek.blogserver.service.FollowService;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -10,6 +12,8 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/follows")
+@Tag(name = "Follows")
+@SecurityRequirement(name = "bearerAuth")
 public class FollowController {
 
     @Autowired
